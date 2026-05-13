@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     public RuntimeAnimatorController idleController;
     public RuntimeAnimatorController jumpController;
     public RuntimeAnimatorController runController;
+    public RuntimeAnimatorController crouchController;
 
     private Animator animator;
 
@@ -27,14 +28,14 @@ public class PlayerController : MonoBehaviour
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
-        animator.runtimeAnimatorController = idleController;
+        animator.runtimeAnimatorController = runController;
     }
 
     
     void Update()
     {
         Vector2 moveDirection = Vector2.zero;
-
+        /*
         if (Input.GetKey(KeyCode.LeftArrow))
         {
             moveDirection.x -= 1f;
@@ -45,7 +46,7 @@ public class PlayerController : MonoBehaviour
             moveDirection.x += 1f;
             isMovingRight = true;
         }
-
+        
         if (moveDirection.x > 0f)
         {
             spriteRenderer.flipX = false;
@@ -54,16 +55,17 @@ public class PlayerController : MonoBehaviour
         {
             spriteRenderer.flipX = true;
         }
+        */
 
         if (!isJumping)
         {
             if (moveDirection.x != 0f)
             {
-                animator.runtimeAnimatorController = runController;
+                animator.runtimeAnimatorController = idleController;
             }
             else
             {
-                animator.runtimeAnimatorController = idleController;
+                animator.runtimeAnimatorController = runController;
             }
         }
 
@@ -78,6 +80,17 @@ public class PlayerController : MonoBehaviour
         if (isJumping)
         {
             UpdateJump();
+        }
+        else
+        {
+            if(Input.GetKey(KeyCode.DownArrow))
+            {
+                animator.runtimeAnimatorController = crouchController;
+            }
+            else
+            {
+                animator.runtimeAnimatorController = runController;
+            }
         }
         
     }
@@ -101,7 +114,7 @@ public class PlayerController : MonoBehaviour
             transform.position = new Vector3(transform.position.x, startPosition.y, transform.position.z);
             isJumping = false;
 
-            animator.runtimeAnimatorController = idleController;
+            animator.runtimeAnimatorController = runController;
         }
         else
         {
